@@ -1,47 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# JDMatchR — AI Resume Analysis Experience
 
-First, run the development server:
+**Understand your role fit. Identify gaps. Improve your next application.**
+
+The frontend for JDMatchR, an AI-assisted resume and job-description analysis application built with **Next.js, React and TypeScript**.
+
+This repository focuses on the user experience: document submission, authentication, structured insight presentation and visual analysis dashboards.
+
+**Backend:** [JDMatchR Core](https://github.com/aravindkdev/jdmatchr-core)
+
+---
+
+## Features
+
+### Resume & Job Analysis
+
+- Upload a PDF resume.
+- Enter the target job title and job description.
+- Submit documents for AI-assisted analysis.
+- Review structured recommendations and alignment insights.
+
+### Visual Insights
+
+- Indicative resume-match and ATS-oriented scores.
+- Skill and experience alignment breakdowns.
+- Matched and missing keyword analysis.
+- Resume-improvement suggestions.
+- Interview preparation topics.
+- Radar charts, score visualisations and insight panels.
+
+### User Experience
+
+- Authentication screens and session handling.
+- Dashboard and analysis history.
+- Individual insight-detail pages.
+- Responsive navigation and theme support.
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Framework | Next.js 15 |
+| UI | React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Authentication | NextAuth.js |
+| Forms | React Hook Form, Zod |
+| Charts | Recharts |
+| Components | Radix UI |
+| Icons | Lucide |
+| Backend integration | Spring Boot REST API |
+
+## Application Architecture
+
+```text
+Browser
+   |
+   v
+Next.js Application
+   |
+   +-- Authentication
+   +-- Resume Submission
+   +-- Insights Dashboard
+   +-- Analysis History
+   |
+   v
+Next.js API Routes
+   |
+   v
+JDMatchR Spring Boot API
+   |
+   +-- AI Analysis
+   +-- PostgreSQL Persistence
+```
+
+The frontend delegates document analysis and persistence to the separate backend application.
+
+## Local Development
+
+### Requirements
+
+- Node.js compatible with Next.js 15
+- npm
+- Running [JDMatchR backend](https://github.com/aravindkdev/jdmatchr-core)
+- Google OAuth credentials for the configured Google sign-in flow
+
+Clone and install:
+
+```bash
+git clone https://github.com/aravindkdev/jdmatchr-ui.git
+cd jdmatchr-ui
+npm install
+```
+
+Create `.env.local`:
+
+```dotenv
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-local-secret
+
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+SPRING_BOOT_API_URL=http://localhost:8080
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Backend authentication and frontend session configuration must be compatible for protected requests to succeed.
 
-To learn more about Next.js, take a look at the following resources:
+## Main Application Areas
 
-<<<<<<< HEAD
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-=======
-| Layer        | Stack                                           |
-|--------------|-------------------------------------------------|
-| Framework    | [Next.js 14 (App Router)](https://nextjs.org/)  |
-| Styling      | shadcnui + CSS Modules           |
-| Routing      | Page-based routing via `app/` directory         |
-| State Mgmt   | React Context + useReducer (auth, match state)  |
-| PDF Parsing  | `pdfjs-dist`, custom parser                     |
-| Auth         | JWT for session + OAuth (Google, GitHub)        |
->>>>>>> d2832156050f8d64eadf3d370f8b31f680de1a4b
+```text
+src/
+├── app/
+│   ├── (auth)/         # Login and registration
+│   ├── (dashboard)/    # Analysis, history and insights
+│   └── api/            # Next.js API routes
+├── components/
+│   ├── features/       # Analysis, authentication and insights
+│   ├── layout/         # Application shell
+│   └── ui/             # Reusable interface components
+├── lib/                # Auth and application utilities
+└── types/              # TypeScript contracts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Scope
 
-## Deploy on Vercel
+Core analysis and insight interfaces are represented in the repository. The **Design Studio** screen remains a coming-soon feature.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+JDMatchR demonstrates the frontend engineering required to turn AI-generated analysis into a structured, navigable user experience.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Built by [Aravind Kumar](https://github.com/aravindkdev)**
